@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KEYNOVA | 프리미엄 키보드 스토어</title>
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-black: #0a0d12;
@@ -131,10 +132,10 @@
       text-transform: uppercase;
     }
 
-    .tier-BRONZE { background: #452719; color: #fdba74; border: 1px solid #c2410c; }
-    .tier-SILVER { background: #1e293b; color: #e2e8f0; border: 1px solid #94a3b8; }
-    .tier-GOLD { background: #422006; color: #fde047; border: 1px solid #eab308; }
-    .tier-VIP { background: rgba(56, 189, 248, 0.2); color: var(--sky-light); border: 1px solid var(--sky-primary); }
+    .tier-WELCOME { background: #452719; color: #fdba74; border: 1px solid #c2410c; }
+    .tier-SILVER  { background: #1e293b; color: #e2e8f0; border: 1px solid #94a3b8; }
+    .tier-GOLD    { background: #422006; color: #fde047; border: 1px solid #eab308; }
+    .tier-VIP     { background: rgba(56, 189, 248, 0.2); color: var(--sky-light); border: 1px solid var(--sky-primary); }
 
     .btn {
       padding: 10px 18px;
@@ -145,6 +146,10 @@
       cursor: pointer;
       transition: all 0.2s ease;
       font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-sky {
@@ -554,7 +559,7 @@
       border: 1px solid var(--sky-primary);
       border-radius: 20px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 28px;
@@ -598,9 +603,10 @@
       border: 1px solid var(--border-color);
       color: #fff;
       font-size: 0.95rem;
+      font-family: inherit;
     }
 
-    .form-group input:focus {
+    .form-group input:focus, .form-group select:focus {
       outline: none;
       border-color: var(--sky-primary);
     }
@@ -652,6 +658,15 @@
       font-size: 1.1rem;
       font-weight: 800;
       color: var(--sky-light);
+    }
+
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 0.86rem;
     }
 
     /* Toast Notification */
@@ -707,7 +722,7 @@
           <li><a href="#products" onclick="filterCategory('gaming')">게이밍</a></li>
           <li><a href="#products" onclick="filterCategory('office')">사무용</a></li>
           <li><a href="#products" onclick="filterCategory('portable')">휴대용</a></li>
-          <li><a href="#membership">등급 & 포인트</a></li>
+          <li><a href="#membership">등급 &amp; 포인트</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -744,7 +759,7 @@
         <div class="slide-content">
           <span class="slide-tag">ULTRA-PORTABLE 420g</span>
           <h1>어디서든 펼쳐지는 <span>나만의 데스크셋업</span></h1>
-          <p>가방 속 슬림하게 수납되는 초경량 무선 기계식 & 접이식 블루투스 휴대용 키보드.</p>
+          <p>가방 속 슬림하게 수납되는 초경량 무선 기계식 &amp; 접이식 블루투스 휴대용 키보드.</p>
           <a href="#products" onclick="filterCategory('portable')" class="btn btn-sky">휴대용 라인업 보기</a>
         </div>
       </div>
@@ -752,7 +767,7 @@
         <div class="slide-content">
           <span class="slide-tag">MEMBERSHIP REWARD</span>
           <h1>회원가입 즉시 <span>3,000P 지급</span> + 등급별 적립</h1>
-          <p>구매 금액에 따라 BRONZE부터 VIP까지 자동 승급되며 최대 10% 포인트 적립 혜택을 드립니다.</p>
+          <p>구매 금액에 따라 WELCOME부터 VIP까지 자동 승급되며 최대 10% 포인트 적립 혜택을 드립니다.</p>
           <button class="btn btn-sky" onclick="openModal('authModal')">무료 회원가입하기</button>
         </div>
       </div>
@@ -777,7 +792,7 @@
         <p class="section-sub">게이밍, 사무용, 휴대용 목적에 최적화된 시그니처 키보드를 만나보세요.</p>
       </div>
       <div class="filter-tabs">
-        <button class="tab-btn active" data-cat="all" onclick="filterCategory('all')">전체 (9)</button>
+        <button class="tab-btn active" data-cat="all" onclick="filterCategory('all')">전체</button>
         <button class="tab-btn" data-cat="gaming" onclick="filterCategory('gaming')">게이밍 키보드</button>
         <button class="tab-btn" data-cat="office" onclick="filterCategory('office')">사무용 키보드</button>
         <button class="tab-btn" data-cat="portable" onclick="filterCategory('portable')">휴대용 키보드</button>
@@ -798,7 +813,7 @@
 
     <div class="tier-grid">
       <div class="tier-card">
-        <span class="tier-badge tier-BRONZE">BRONZE</span>
+        <span class="tier-badge tier-WELCOME">WELCOME</span>
         <div class="tier-rate">2% 적립</div>
         <p style="font-size:0.85rem; color:var(--text-muted);">신규 회원가입 기본 등급</p>
         <ul>
@@ -858,21 +873,16 @@
           <input type="text" id="regName" placeholder="예: 홍길동" required />
         </div>
         <div class="form-group">
+          <label>연락처</label>
+          <input type="tel" id="regPhone" placeholder="예: 010-1234-5678" required />
+        </div>
+        <div class="form-group">
           <label>이메일 아이디</label>
           <input type="email" id="regEmail" placeholder="example@keynova.kr" required />
         </div>
         <div class="form-group">
           <label>비밀번호</label>
-          <input type="password" id="regPass" placeholder="4자 이상 입력" required minlength="4" />
-        </div>
-        <div class="form-group">
-          <label>시작 등급 선택 (체험용 설정 가능)</label>
-          <select id="regTier">
-            <option value="BRONZE">BRONZE (기본 - 2% 적립 + 3,000P)</option>
-            <option value="SILVER">SILVER (체험 - 4% 적립 + 5,000P)</option>
-            <option value="GOLD">GOLD (체험 - 7% 적립 + 10,000P)</option>
-            <option value="VIP">VIP SKY (체험 - 10% 적립 + 20,000P)</option>
-          </select>
+          <input type="password" id="regPass" placeholder="6자 이상 입력" required minlength="6" />
         </div>
         <button type="submit" class="btn btn-sky" style="width:100%;">가입하고 포인트 받기</button>
       </form>
@@ -895,7 +905,7 @@
   <div class="modal-backdrop" id="mypageModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>내 멤버십 & 포인트 지갑</h3>
+        <h3>내 멤버십 &amp; 포인트 지갑</h3>
         <button class="close-modal" onclick="closeModal('mypageModal')">&times;</button>
       </div>
       <div id="mypageContent"></div>
@@ -906,15 +916,15 @@
   <div class="modal-backdrop" id="cartModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>장바구니 & 결제</h3>
+        <h3>장바구니 &amp; 결제</h3>
         <button class="close-modal" onclick="closeModal('cartModal')">&times;</button>
       </div>
       <div id="cartItemsContainer"></div>
       <div id="checkoutSection" style="display:none;">
         <div class="form-group" style="margin-top:16px;">
-          <label>보유 포인트 사용 (<span id="availPointText">0</span>P 보유)</label>
+          <label>보유 포인트 사용 (<span id="availPointText">0</span>P 보유 · 1,000P 이상부터 사용)</label>
           <div style="display:flex; gap:8px;">
-            <input type="number" id="usePointInput" min="0" value="0" oninput="renderCart()" />
+            <input type="number" id="usePointInput" min="0" step="100" value="0" oninput="renderCart()" />
             <button type="button" class="btn btn-outline" onclick="useAllPoints()">전액사용</button>
           </div>
         </div>
@@ -945,13 +955,19 @@
   <div class="toast" id="toast"></div>
 
   <footer>
-    <p><strong>KEYNOVA STORE</strong> | 블랙 & 스카이블루 프리미엄 키보드 전문 쇼핑몰</p>
+    <p><strong>KEYNOVA STORE</strong> | 블랙 &amp; 스카이블루 프리미엄 키보드 전문 쇼핑몰</p>
     <p style="margin-top:6px;">게이밍 · 사무용 · 휴대용 키보드 컬렉션 | 고객센터 1588-0000</p>
   </footer>
 
   <script>
-    // Product Catalog Data
-    const products = [
+    // ==========================================
+    // 1. Supabase 연결 설정
+    // ==========================================
+    const SUPABASE_URL = 'https://hflgbhbxzpydaidkckxw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_zU7Y4MMo15DAsS5dfdXAiw_EE3RP6l3';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const fallbackProducts = [
       { id: 1, category: 'gaming', catName: '게이밍', name: 'APEX MAG-8K 자석축', desc: '0.1mm 단위 래피드 트리거 지원, 8000Hz 초고속 폴링레이트 풀 알루미늄 키보드', price: 189000, img: 'img/prod_g1.jpg', specs: ['래피드 트리거', '8000Hz', 'CNC 알루미늄'] },
       { id: 2, category: 'gaming', catName: '게이밍', name: 'VORTEX TKL RGB', desc: '반응속도가 빠른 리니어 적축 탑재, 87키 텐키리스 게이밍 표준 모델', price: 129000, img: 'img/prod_g2.jpg', specs: ['텐키리스 87키', '핫스왑', '스카이블루 LED'] },
       { id: 3, category: 'gaming', catName: '게이밍', name: 'PHANTOM 75 PRO', desc: '개스킷 마운트 흡음 설계와 우측 상단 스마트 OLED 노브가 탑재된 75% 커스텀 키보드', price: 159000, img: 'img/prod_g3.jpg', specs: ['개스킷 마운트', 'OLED 디스플레이', '유무선 겸용'] },
@@ -964,31 +980,27 @@
     ];
 
     const tierConfig = {
-      BRONZE: { rate: 0.02, minSpend: 0, next: 'SILVER', nextSpend: 150000 },
-      SILVER: { rate: 0.04, minSpend: 150000, next: 'GOLD', nextSpend: 400000 },
-      GOLD:   { rate: 0.07, minSpend: 400000, next: 'VIP', nextSpend: 800000 },
-      VIP:    { rate: 0.10, minSpend: 800000, next: null, nextSpend: null }
+      WELCOME: { rate: 0.02, minSpend: 0, next: 'SILVER', nextSpend: 150000 },
+      SILVER:  { rate: 0.04, minSpend: 150000, next: 'GOLD', nextSpend: 400000 },
+      GOLD:    { rate: 0.07, minSpend: 400000, next: 'VIP', nextSpend: 800000 },
+      VIP:     { rate: 0.10, minSpend: 800000, next: null, nextSpend: null }
     };
 
-    // State Management (LocalStorage)
-    let users = JSON.parse(localStorage.getItem('keynova_users')) || [];
-    let currentUserEmail = localStorage.getItem('keynova_current_user') || null;
+    let products = [...fallbackProducts];
+    let currentSession = null;
+    let currentProfile = null;
     let cart = JSON.parse(localStorage.getItem('keynova_cart')) || [];
     let currentSlide = 0;
     let currentFilter = 'all';
 
-    function getCurrentUser() {
-      return users.find(u => u.email === currentUserEmail) || null;
+    function saveCart() {
+      localStorage.setItem('keynova_cart', JSON.stringify(cart));
+      updateCartBadge();
     }
 
-    function saveState() {
-      localStorage.setItem('keynova_users', JSON.stringify(users));
-      if (currentUserEmail) {
-        localStorage.setItem('keynova_current_user', currentUserEmail);
-      } else {
-        localStorage.removeItem('keynova_current_user');
-      }
-      localStorage.setItem('keynova_cart', JSON.stringify(cart));
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').textContent = totalQty;
     }
 
     function showToast(msg) {
@@ -998,7 +1010,258 @@
       setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    // Hero Slider Logic
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function normalizeCategory(rawCat) {
+      const val = String(rawCat || '').toLowerCase();
+      if (val.includes('gaming') || val.includes('게이밍') || val.includes('분류1')) {
+        return { key: 'gaming', label: '게이밍' };
+      }
+      if (val.includes('office') || val.includes('사무') || val.includes('분류2')) {
+        return { key: 'office', label: '사무용' };
+      }
+      if (val.includes('portable') || val.includes('휴대') || val.includes('분류3')) {
+        return { key: 'portable', label: '휴대용' };
+      }
+      return { key: 'gaming', label: rawCat || '키보드' };
+    }
+
+    // ==========================================
+    // 2. 상품 목록 로드 (shop_products)
+    // ==========================================
+    async function loadProductsFromDB() {
+      try {
+        const { data, error } = await db
+          .from('shop_products')
+          .select('*')
+          .order('id', { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          products = data.map((row, idx) => {
+            const matched = fallbackProducts.find(f => f.name === row.name) || fallbackProducts[idx % fallbackProducts.length];
+            const cat = normalizeCategory(row.category);
+            return {
+              id: row.id,
+              category: cat.key,
+              catName: cat.label,
+              name: row.name,
+              desc: row.description || matched.desc,
+              price: Number(row.price) || matched.price,
+              stock: row.stock ?? 20,
+              img: row.image_url || matched.img,
+              specs: Array.isArray(row.specs) && row.specs.length ? row.specs : matched.specs
+            };
+          });
+        }
+      } catch (err) {
+        console.warn('shop_products 조회 폴백 사용:', err);
+      }
+      renderProducts();
+    }
+
+    // ==========================================
+    // 3. 회원 인증 및 프로필 로드 (Supabase Auth + shop_profiles)
+    // ==========================================
+    async function loadCurrentProfile(userId) {
+      if (!userId) {
+        currentProfile = null;
+        renderUserArea();
+        renderProducts();
+        return;
+      }
+
+      const { data, error } = await db
+        .from('shop_profiles')
+        .select('*')
+        .eq('id', userId)
+        .single();
+
+      if (!error && data) {
+        currentProfile = data;
+      } else {
+        currentProfile = {
+          id: userId,
+          email: currentSession?.user?.email || '',
+          name: currentSession?.user?.user_metadata?.name || '회원',
+          phone: currentSession?.user?.user_metadata?.phone || '',
+          grade: 'WELCOME',
+          points: 3000,
+          role: 'member'
+        };
+      }
+      renderUserArea();
+      renderProducts();
+    }
+
+    function renderUserArea() {
+      const area = document.getElementById('userArea');
+      if (!currentSession || !currentProfile) {
+        area.innerHTML = `<button class="btn btn-outline" onclick="openModal('authModal')">로그인 / 회원가입</button>`;
+        return;
+      }
+
+      const grade = currentProfile.grade || 'WELCOME';
+      const points = Number(currentProfile.points || 0).toLocaleString();
+      const adminBtn = currentProfile.role === 'admin'
+        ? `<a href="admin.html" class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;">관리자</a>`
+        : '';
+
+      area.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="user-status-pill" onclick="openMyPage()">
+            <span class="tier-badge tier-${grade}">${grade}</span>
+            <span>${currentProfile.name || '회원'}</span>
+            <strong style="color:var(--sky-primary);">${points}P</strong>
+          </div>
+          ${adminBtn}
+          <button class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;" onclick="handleLogout()">로그아웃</button>
+        </div>
+      `;
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+      document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('btnTabSignup').className = tab === 'signup' ? 'btn btn-sky' : 'btn btn-outline';
+      document.getElementById('btnTabLogin').className = tab === 'login' ? 'btn btn-sky' : 'btn btn-outline';
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPass').value;
+
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { name, phone }
+        }
+      });
+
+      if (error) {
+        showToast('회원가입 오류: ' + error.message);
+        return;
+      }
+
+      if (data?.user?.id) {
+        await db.from('shop_profiles').upsert({
+          id: data.user.id,
+          email,
+          name,
+          phone,
+          grade: 'WELCOME',
+          points: 3000,
+          role: 'member'
+        }, { onConflict: 'id' });
+      }
+
+      closeModal('authModal');
+      document.getElementById('signupForm').reset();
+      showToast('회원가입 완료! 3,000P가 지급되었습니다.');
+
+      if (data?.session) {
+        currentSession = data.session;
+        await loadCurrentProfile(data.session.user.id);
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        showToast('로그인 실패: ' + error.message);
+        return;
+      }
+
+      currentSession = data.session;
+      closeModal('authModal');
+      document.getElementById('loginForm').reset();
+      await loadCurrentProfile(data.user.id);
+      showToast(`${currentProfile?.name || '회원'}님, 환영합니다!`);
+    }
+
+    async function handleLogout() {
+      await db.auth.signOut();
+      currentSession = null;
+      currentProfile = null;
+      renderUserArea();
+      renderProducts();
+      showToast('로그아웃되었습니다.');
+    }
+
+    async function openMyPage() {
+      if (!currentSession || !currentProfile) {
+        openModal('authModal');
+        return;
+      }
+
+      const grade = currentProfile.grade || 'WELCOME';
+      const info = tierConfig[grade] || tierConfig.WELCOME;
+      const points = Number(currentProfile.points || 0);
+
+      let ordersHtml = `<p style="color:var(--text-muted); font-size:0.88rem;">아직 주문 내역이 없습니다.</p>`;
+      const { data: orders } = await db
+        .from('shop_orders')
+        .select('*')
+        .eq('user_id', currentSession.user.id)
+        .order('created_at', { ascending: false });
+
+      if (Array.isArray(orders) && orders.length > 0) {
+        ordersHtml = orders.map(o => `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>주문 #${o.id}</span>
+              <span style="color:var(--sky-primary);">${o.status || '완료'}</span>
+            </div>
+            <div style="margin-top:4px; color:var(--text-muted);">
+              결제금액: <strong style="color:#fff;">${Number(o.total || 0).toLocaleString()}원</strong>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const nextInfoText = info.next
+        ? `다음 등급 <strong>${info.next}</strong> (누적 ${info.nextSpend.toLocaleString()}원 기준)`
+        : `최고 등급 <strong>VIP SKY</strong> 혜택 적용 중`;
+
+      document.getElementById('mypageContent').innerHTML = `
+        <div class="checkout-summary" style="margin-top:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <div style="font-size:1.1rem; font-weight:800;">${currentProfile.name || '회원'}</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">${currentProfile.email}</div>
+            </div>
+            <span class="tier-badge tier-${grade}">${grade}</span>
+          </div>
+          <div class="summary-row"><span>보유 포인트</span><strong style="color:var(--sky-primary);">${points.toLocaleString()}P</strong></div>
+          <div class="summary-row"><span>현재 적립률</span><span>${Math.round(info.rate * 100)}%</span></div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">${nextInfoText}</div>
+        </div>
+        <h4 style="margin-top:20px; margin-bottom:8px;">내 주문 내역</h4>
+        ${ordersHtml}
+      `;
+      openModal('mypageModal');
+    }
+
+    // ==========================================
+    // 4. 히어로 슬라이더 & 상품 렌더링
+    // ==========================================
     const slides = document.querySelectorAll('.slide');
     const dots = document.querySelectorAll('.dot');
 
@@ -1016,11 +1279,10 @@
 
     setInterval(() => changeSlide(1), 5000);
 
-    // Render Products
     function renderProducts() {
       const grid = document.getElementById('productGrid');
-      const user = getCurrentUser();
-      const earnRate = user ? tierConfig[user.tier].rate : 0.02;
+      const grade = currentProfile?.grade || 'WELCOME';
+      const earnRate = (tierConfig[grade] || tierConfig.WELCOME).rate;
 
       const filtered = currentFilter === 'all'
         ? products
@@ -1043,7 +1305,7 @@
               <div class="product-footer">
                 <div class="price-box">
                   <div class="price">${p.price.toLocaleString()}원</div>
-                  <div class="point-earn">+${earnPts}P 적립 (${Math.round(earnRate*100)}%)</div>
+                  <div class="point-earn">+${earnPts}P 적립 (${Math.round(earnRate * 100)}%)</div>
                 </div>
                 <button class="btn btn-sky" onclick="addToCart(${p.id})">담기</button>
               </div>
@@ -1061,171 +1323,36 @@
       renderProducts();
     }
 
-    // Auth Logic
-    function switchAuthTab(tab) {
-      document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
-      document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-      document.getElementById('btnTabSignup').className = tab === 'signup' ? 'btn btn-sky' : 'btn btn-outline';
-      document.getElementById('btnTabLogin').className = tab === 'login' ? 'btn btn-sky' : 'btn btn-outline';
-    }
-
-    function handleSignup(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      const pass = document.getElementById('regPass').value;
-      const tier = document.getElementById('regTier').value;
-
-      if (users.some(u => u.email === email)) {
-        showToast('이미 가입된 이메일입니다.');
-        return;
-      }
-
-      const bonusMap = { BRONZE: 3000, SILVER: 5000, GOLD: 10000, VIP: 20000 };
-      const initialPoints = bonusMap[tier] || 3000;
-
-      const newUser = {
-        name,
-        email,
-        pass,
-        tier,
-        points: initialPoints,
-        totalSpent: tierConfig[tier].minSpend,
-        orders: [],
-        pointHistory: [{ date: new Date().toLocaleDateString(), desc: `${tier} 등급 가입 축하 포인트`, amount: `+${initialPoints.toLocaleString()}P` }]
-      };
-
-      users.push(newUser);
-      currentUserEmail = email;
-      saveState();
-      updateUserUI();
-      renderProducts();
-      closeModal('authModal');
-      showToast(`${name}님 환영합니다! ${initialPoints.toLocaleString()}P가 지급되었습니다.`);
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPass').value;
-      const user = users.find(u => u.email === email && u.pass === pass);
-
-      if (!user) {
-        showToast('이메일 또는 비밀번호가 올바르지 않습니다.');
-        return;
-      }
-
-      currentUserEmail = user.email;
-      saveState();
-      updateUserUI();
-      renderProducts();
-      closeModal('authModal');
-      showToast(`${user.name}님 로그인되었습니다.`);
-    }
-
-    function logout() {
-      currentUserEmail = null;
-      saveState();
-      updateUserUI();
-      renderProducts();
-      closeModal('mypageModal');
-      showToast('로그아웃 되었습니다.');
-    }
-
-    function updateUserUI() {
-      const userArea = document.getElementById('userArea');
-      const user = getCurrentUser();
-
-      if (!user) {
-        userArea.innerHTML = `<button class="btn btn-outline" onclick="openModal('authModal')">로그인 / 회원가입</button>`;
-      } else {
-        userArea.innerHTML = `
-          <div class="user-status-pill" onclick="openMyPage()">
-            <span class="tier-badge tier-${user.tier}">${user.tier}</span>
-            <span><strong>${user.name}</strong>님</span>
-            <span style="color:var(--sky-primary); font-weight:800;">${user.points.toLocaleString()}P</span>
-          </div>
-        `;
-      }
-      updateCartCount();
-    }
-
-    function openMyPage() {
-      const user = getCurrentUser();
-      if (!user) return;
-      const info = tierConfig[user.tier];
-      const nextMsg = info.next
-        ? `다음 등급(<strong>${info.next}</strong>)까지 ${(info.nextSpend - user.totalSpent).toLocaleString()}원 남음`
-        : '최고 등급(VIP SKY) 달성 완료!';
-
-      document.getElementById('mypageContent').innerHTML = `
-        <div style="background:var(--bg-card); padding:16px; border-radius:12px; margin-bottom:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <span class="tier-badge tier-${user.tier}">${user.tier}</span>
-              <strong style="font-size:1.1rem; margin-left:6px;">${user.name}</strong>
-            </div>
-            <div style="font-size:1.2rem; font-weight:800; color:var(--sky-primary);">${user.points.toLocaleString()} P</div>
-          </div>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">
-            적립률: <strong style="color:#fff;">${Math.round(info.rate * 100)}%</strong> | 누적 구매액: ${user.totalSpent.toLocaleString()}원<br/>
-            ${nextMsg}
-          </p>
-        </div>
-
-        <h4 style="margin-bottom:8px; color:var(--sky-light);">포인트 내역</h4>
-        <div style="max-height:140px; overflow-y:auto; background:var(--bg-card); padding:12px; border-radius:10px; margin-bottom:16px; font-size:0.85rem;">
-          ${user.pointHistory.map(h => `
-            <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-              <span>${h.desc} <small style="color:var(--text-muted);">(${h.date})</small></span>
-              <strong style="color:${h.amount.startsWith('+') ? 'var(--success)' : 'var(--danger)'};">${h.amount}</strong>
-            </div>
-          `).join('')}
-        </div>
-
-        <h4 style="margin-bottom:8px; color:var(--sky-light);">최근 주문 내역 (${user.orders.length}건)</h4>
-        <div style="max-height:140px; overflow-y:auto; background:var(--bg-card); padding:12px; border-radius:10px; margin-bottom:18px; font-size:0.85rem;">
-          ${user.orders.length === 0 ? '<p style="color:var(--text-muted);">주문 내역이 없습니다.</p>' : user.orders.map(o => `
-            <div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-              <div><strong>${o.items}</strong></div>
-              <div style="color:var(--text-muted); font-size:0.8rem;">${o.date} · 결제액 ${o.paid.toLocaleString()}원 (${o.method})</div>
-            </div>
-          `).join('')}
-        </div>
-
-        <button class="btn btn-outline" style="width:100%;" onclick="logout()">로그아웃</button>
-      `;
-      openModal('mypageModal');
-    }
-
-    // Cart & Checkout Logic
+    // ==========================================
+    // 5. 장바구니 & 주문 저장 (shop_orders, shop_order_items)
+    // ==========================================
     function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
       const existing = cart.find(item => item.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: productId, qty: 1 });
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          price: prod.price,
+          qty: 1
+        });
       }
-      saveState();
-      updateCartCount();
-      const prod = products.find(p => p.id === productId);
-      showToast(`[${prod.name}] 장바구니에 담았습니다.`);
+      saveCart();
+      showToast(`'${prod.name}'을(를) 장바구니에 담았습니다.`);
     }
 
-    function updateCartCount() {
-      const count = cart.reduce((acc, item) => acc + item.qty, 0);
-      document.getElementById('cartCount').textContent = count;
-    }
-
-    function changeQty(productId, delta) {
-      const idx = cart.findIndex(i => i.id === productId);
+    function updateQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) {
         cart.splice(idx, 1);
       }
-      saveState();
-      updateCartCount();
+      saveCart();
       renderCart();
     }
 
@@ -1236,23 +1363,23 @@
     }
 
     function useAllPoints() {
-      const user = getCurrentUser();
-      if (!user) {
-        showToast('포인트 사용을 위해 먼저 로그인해주세요.');
+      if (!currentProfile) {
+        showToast('로그인 후 포인트를 사용할 수 있습니다.');
         return;
       }
-      const subtotal = cart.reduce((sum, item) => {
-        const p = products.find(prod => prod.id === item.id);
-        return sum + p.price * item.qty;
-      }, 0);
-      document.getElementById('usePointInput').value = Math.min(user.points, subtotal);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const avail = Number(currentProfile.points || 0);
+      if (avail < 1000) {
+        showToast('1,000P 이상부터 사용할 수 있습니다.');
+        return;
+      }
+      document.getElementById('usePointInput').value = Math.min(avail, subtotal);
       renderCart();
     }
 
     function renderCart() {
       const container = document.getElementById('cartItemsContainer');
       const checkoutSec = document.getElementById('checkoutSection');
-      const user = getCurrentUser();
 
       if (cart.length === 0) {
         container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:28px 0;">장바구니가 비어 있습니다.</p>`;
@@ -1261,124 +1388,126 @@
       }
 
       checkoutSec.style.display = 'block';
-      let subtotal = 0;
-
-      container.innerHTML = cart.map(item => {
-        const p = products.find(prod => prod.id === item.id);
-        subtotal += p.price * item.qty;
-        return `
-          <div class="cart-item">
-            <div>
-              <div style="font-weight:700;">${p.name}</div>
-              <div style="font-size:0.82rem; color:var(--text-muted);">${p.price.toLocaleString()}원</div>
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
-            </div>
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;">${item.name}</div>
+            <div style="font-size:0.84rem; color:var(--text-muted);">${(item.price * item.qty).toLocaleString()}원</div>
           </div>
-        `;
-      }).join('');
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
 
-      const availPts = user ? user.points : 0;
-      document.getElementById('availPointText').textContent = availPts.toLocaleString();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const availPoints = currentProfile ? Number(currentProfile.points || 0) : 0;
+      document.getElementById('availPointText').textContent = availPoints.toLocaleString();
 
-      let usePts = parseInt(document.getElementById('usePointInput').value, 10) || 0;
-      if (usePts < 0) usePts = 0;
-      if (usePts > availPts) {
-        usePts = availPts;
-        document.getElementById('usePointInput').value = usePts;
-      }
-      if (usePts > subtotal) {
-        usePts = subtotal;
-        document.getElementById('usePointInput').value = usePts;
-      }
+      let usePts = Math.max(0, Math.floor(Number(document.getElementById('usePointInput').value || 0)));
+      if (usePts > availPoints) usePts = availPoints;
+      if (usePts > subtotal) usePts = subtotal;
+      if (usePts > 0 && usePts < 1000) usePts = 0;
 
-      const finalTotal = subtotal - usePts;
-      const earnRate = user ? tierConfig[user.tier].rate : 0.02;
-      const earnPts = Math.floor(finalTotal * earnRate);
+      const finalTotal = Math.max(0, subtotal - usePts);
+      const grade = currentProfile?.grade || 'WELCOME';
+      const rate = (tierConfig[grade] || tierConfig.WELCOME).rate;
+      const earnPts = Math.floor(finalTotal * rate);
 
       document.getElementById('sumSubtotal').textContent = `${subtotal.toLocaleString()}원`;
       document.getElementById('sumDiscount').textContent = `-${usePts.toLocaleString()}원`;
       document.getElementById('sumTotal').textContent = `${finalTotal.toLocaleString()}원`;
-      document.getElementById('sumEarnPoints').textContent = user ? `+${earnPts.toLocaleString()}P` : '로그인 시 적립';
+      document.getElementById('sumEarnPoints').textContent = `+${earnPts.toLocaleString()}P`;
     }
 
-    function processPayment() {
-      const user = getCurrentUser();
-      if (!user) {
+    async function processPayment() {
+      if (!currentSession || !currentProfile) {
         closeModal('cartModal');
         openModal('authModal');
-        showToast('결제 및 포인트 적립을 위해 로그인 또는 회원가입을 해주세요.');
+        showToast('결제하려면 먼저 로그인해 주세요.');
+        return;
+      }
+      if (cart.length === 0) return;
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const availPoints = Number(currentProfile.points || 0);
+      let usePts = Math.max(0, Math.floor(Number(document.getElementById('usePointInput').value || 0)));
+      if (usePts > availPoints) usePts = availPoints;
+      if (usePts > subtotal) usePts = subtotal;
+      if (usePts > 0 && usePts < 1000) {
+        showToast('포인트는 1,000P 이상부터 사용할 수 있습니다.');
         return;
       }
 
-      const subtotal = cart.reduce((sum, item) => {
-        const p = products.find(prod => prod.id === item.id);
-        return sum + p.price * item.qty;
-      }, 0);
+      const finalTotal = Math.max(0, subtotal - usePts);
+      const grade = currentProfile.grade || 'WELCOME';
+      const rate = (tierConfig[grade] || tierConfig.WELCOME).rate;
+      const earnPts = Math.floor(finalTotal * rate);
+      const paymentMethod = document.getElementById('paymentMethod').value;
 
-      const usePts = Math.min(user.points, subtotal, parseInt(document.getElementById('usePointInput').value, 10) || 0);
-      const finalPaid = subtotal - usePts;
-      const earnRate = tierConfig[user.tier].rate;
-      const earnedPts = Math.floor(finalPaid * earnRate);
-      const method = document.getElementById('paymentMethod').value;
-      const today = new Date().toLocaleDateString();
+      const { data: orderData, error: orderError } = await db
+        .from('shop_orders')
+        .insert({
+          user_id: currentSession.user.id,
+          total: finalTotal,
+          status: '결제완료',
+          payment_method: paymentMethod
+        })
+        .select()
+        .single();
 
-      if (usePts > 0) {
-        user.points -= usePts;
-        user.pointHistory.unshift({ date: today, desc: '상품 결제 포인트 사용', amount: `-${usePts.toLocaleString()}P` });
+      if (orderError) {
+        showToast('주문 저장 실패: ' + orderError.message);
+        return;
       }
 
-      user.points += earnedPts;
-      user.totalSpent += finalPaid;
-      user.pointHistory.unshift({ date: today, desc: `상품 구매 적립 (${user.tier})`, amount: `+${earnedPts.toLocaleString()}P` });
+      if (orderData?.id) {
+        const orderItemsPayload = cart.map(item => ({
+          order_id: orderData.id,
+          product_id: item.id,
+          quantity: item.qty,
+          unit_price: item.price
+        }));
+        const { error: itemsError } = await db
+          .from('shop_order_items')
+          .insert(orderItemsPayload);
 
-      const itemSummary = cart.map(i => {
-        const p = products.find(prod => prod.id === i.id);
-        return `${p.name} x${i.qty}`;
-      }).join(', ');
-
-      user.orders.unshift({ date: today, items: itemSummary, paid: finalPaid, method });
-
-      // Check automatic tier upgrade
-      let upgradedTier = null;
-      if (user.totalSpent >= 800000 && user.tier !== 'VIP') upgradedTier = 'VIP';
-      else if (user.totalSpent >= 400000 && ['BRONZE', 'SILVER'].includes(user.tier)) upgradedTier = 'GOLD';
-      else if (user.totalSpent >= 150000 && user.tier === 'BRONZE') upgradedTier = 'SILVER';
-
-      if (upgradedTier) {
-        user.tier = upgradedTier;
-        user.points += 5000;
-        user.pointHistory.unshift({ date: today, desc: `${upgradedTier} 등급 승급 축하 보너스`, amount: '+5,000P' });
+        if (itemsError) {
+          console.warn('shop_order_items 저장 참고:', itemsError.message);
+        }
       }
 
+      const nextPoints = Math.max(0, availPoints - usePts + earnPts);
+      await db
+        .from('shop_profiles')
+        .update({ points: nextPoints })
+        .eq('id', currentSession.user.id);
+
+      await loadCurrentProfile(currentSession.user.id);
       cart = [];
-      saveState();
-      updateUserUI();
-      renderProducts();
+      saveCart();
       closeModal('cartModal');
-
-      if (upgradedTier) {
-        showToast(`결제 완료! 축하합니다, [${upgradedTier}] 등급으로 승급되었습니다!`);
-      } else {
-        showToast(`결제가 완료되었습니다! (+${earnedPts.toLocaleString()}P 적립)`);
-      }
+      showToast(`결제 완료! ${earnPts.toLocaleString()}P가 적립되었습니다.`);
     }
 
-    // Modal Helpers
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
+    // ==========================================
+    // 6. 초기 실행
+    // ==========================================
+    (async function initApp() {
+      updateCartBadge();
+      await loadProductsFromDB();
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+      const { data: { session } } = await db.auth.getSession();
+      currentSession = session;
+      await loadCurrentProfile(session?.user?.id || null);
 
-    // Initialize
-    updateUserUI();
-    renderProducts();
+      db.auth.onAuthStateChange(async (_event, sessionState) => {
+        currentSession = sessionState;
+        await loadCurrentProfile(sessionState?.user?.id || null);
+      });
+    })();
   </script>
 </body>
 </html>
